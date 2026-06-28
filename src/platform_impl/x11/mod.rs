@@ -161,6 +161,8 @@ fn register_hotkey(
                             }
                         }
 
+                        let _ = conn.flush();
+
                         Err(Error::AlreadyRegistered(hotkey))
                     } else {
                         Err(Error::FailedToRegister(format!("{err:?}")))
@@ -212,6 +214,8 @@ fn unregister_hotkey(
             result.ignore_error();
         }
     }
+
+    let _ = conn.flush();
 
     let entry = hotkeys.entry(keycode).or_default();
     entry.retain(|k| k.mods != modifiers);
